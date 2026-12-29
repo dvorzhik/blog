@@ -148,6 +148,13 @@ def extract_text_html(block):
     raw = re.sub(r'<div class="tgme_widget_message_text[^"]*"[^>]*>', "", raw)
     raw = raw.replace("</div>", "")
 
+    # Добавляем завершающий слеш к внутренним разделам dvorzhik.ru, чтобы избежать 301-редиректов
+    raw = re.sub(
+        r'href="(https://www\.dvorzhik\.ru/(?:chess|haiku|family|sunset|blog|personal-sky))"',
+        r'href="\1/"',
+        raw,
+    )
+
     # Нормализуем переносы строк: <br>, <br/>, <br />
     raw = re.sub(r"<br\s*/?>", "\n", raw)
 
@@ -463,6 +470,8 @@ def generate_html(posts):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Блог в Телеграм — Архив публикаций</title>
+    <meta name="description" content="Архив публикаций из Telegram-канала Александра Дворжицкого (Дворжика): заметки о жизни, вайбкодинге, шахматах и не только.">
+    <link rel="canonical" href="https://www.dvorzhik.ru/blog/">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="shortcut icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
